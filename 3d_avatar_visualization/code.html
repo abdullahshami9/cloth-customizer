@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier Studio | 3D Avatar Visualization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4d8efe",
+                    "tertiary-fixed": "#e4ceff",
+                    "surface-variant": "#dee3e6",
+                    "on-tertiary": "#fef6ff",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#575f72",
+                    "on-tertiary-container": "#54436b",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed": "#dbe2f9",
+                    "on-primary-container": "#000e29",
+                    "surface-container-highest": "#dee3e6",
+                    "surface-container": "#ebeef0",
+                    "error": "#a83836",
+                    "on-tertiary-fixed-variant": "#5e4d75",
+                    "surface-container-low": "#f1f4f5",
+                    "on-secondary": "#f9f8ff",
+                    "error-dim": "#67040d",
+                    "primary-fixed": "#4d8efe",
+                    "surface-dim": "#d5dbdd",
+                    "surface-tint": "#005bc2",
+                    "inverse-primary": "#4d8efe",
+                    "on-secondary-fixed": "#383f51",
+                    "secondary-fixed-dim": "#cdd4ea",
+                    "on-surface-variant": "#5a6062",
+                    "on-background": "#2d3335",
+                    "tertiary": "#695781",
+                    "on-error-container": "#6e0a12",
+                    "on-secondary-fixed-variant": "#545b6e",
+                    "background": "#f8f9fa",
+                    "primary-fixed-dim": "#3d81f0",
+                    "tertiary-fixed-dim": "#d6c0f0",
+                    "on-error": "#fff7f6",
+                    "on-primary-fixed": "#000000",
+                    "inverse-on-surface": "#9b9d9e",
+                    "error-container": "#fa746f",
+                    "primary": "#005bc2",
+                    "on-surface": "#2d3335",
+                    "on-secondary-container": "#4a5264",
+                    "inverse-surface": "#0c0f10",
+                    "primary-dim": "#0050ac",
+                    "tertiary-dim": "#5c4b74",
+                    "on-primary-fixed-variant": "#001a42",
+                    "on-tertiary-fixed": "#403057",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e5e9eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .canvas-bg {
+            background: radial-gradient(circle at center, #ffffff 0%, #ebeef0 100%);
+        }
+        .editorial-shadow {
+            box-shadow: 0 24px 48px -12px rgba(0, 91, 194, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 transition-all duration-300 ease-out">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50 font-headline">TailoredCanvas</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-headline tracking-tight" href="#">Catalog</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-headline tracking-tight" href="#">Playground</a>
+<a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 pb-1 font-headline tracking-tight" href="#">Studio</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container-low px-4 py-2 rounded-full gap-3">
+<span class="text-xs font-bold text-on-surface-variant tracking-wider uppercase">Balance</span>
+<span class="text-blue-700 dark:text-blue-400 font-bold">$250.00</span>
+<button class="bg-white px-3 py-1 rounded-full text-xs font-bold shadow-sm hover:bg-slate-50 active:scale-95 transition-all">Top Up</button>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_bag</span>
+</button>
+</div>
+<img alt="User profile settings" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" data-alt="close-up portrait of a stylish woman with professional lighting and soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXjY2sav-iOOATqlnBVO4qC-1QeqviNz2Ny-Rq92sohaTmcC4RQJ9frMV_1lPJEpSIER4kIiYMWg4brBB7FP7TfCll4XBFl3FlAnc0Xc0iENoVjQTnoXCKkIA_Zt583uNhSFXedhgwC0_A5ZiEnYACI0-xokio8MkHLOI23Tm6yjn786XukSRhZe9a2i-dZm8LBozDefU124y4aJv3tWU2L4N04wen5mGVwd9PODz5oL2gPVeVRRxRhKQSNkz7iL_i1ADutKm4xOgZ"/>
+</div>
+</div>
+</nav>
+<aside class="flex flex-col h-[calc(100vh-72px)] w-64 fixed left-0 top-[72px] z-40 bg-slate-50 dark:bg-slate-950 p-4 gap-2 border-r border-transparent">
+<div class="px-2 mb-6">
+<h2 class="font-headline font-bold text-blue-700 text-lg">Atelier Studio</h2>
+<p class="text-xs text-on-surface-variant font-medium">Premium Member</p>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="font-medium text-sm">Wardrobe</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">straighten</span>
+<span class="font-medium text-sm">Measurements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 rounded-xl shadow-sm hover:translate-x-1 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">accessibility_new</span>
+<span class="font-medium text-sm">Avatar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-medium text-sm">Orders</span>
+</a>
+</div>
+<div class="mt-8 px-2">
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-headline font-bold text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                New Design
+            </button>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-medium text-sm">Support</span>
+</a>
+</div>
+</aside>
+<main class="ml-64 h-[calc(100vh-72px)] relative canvas-bg">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-90 mix-blend-overlay" data-alt="full-length high-fidelity 3D human avatar wearing premium bespoke navy suit standing in a minimalist white studio with architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZJvbFmmJ3_6qF-MbF6hOVH9cYLBFBZqFdw9MXbjDzJgFo6afFEXymnyqtkBrfdfBxJeoxZmbxsUkupnL0Nb8aotFw8oXic_GnkBopYOEDriHVSaHbqrrMvyO__ZIxP2UYD280NM6nlbWCMNec3aE7FqwOVr06Zx086szXNraxwZNVd52H5dxII-YA15QtyMUuXufNOMQ0lRnX63bXHXTv5C4FnVGWa3RBgLDrJsuhkNH8CsDZ1qu8I96RAJpoeMHkEg7OEucGwm6a"/>
+</div>
+<div class="absolute top-8 left-8 z-10 space-y-2">
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-background">3D Visualization</h1>
+<div class="flex items-center gap-3 bg-surface-container-lowest/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/50 editorial-shadow">
+<span class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-widest">Attempt</span>
+<div class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></div>
+<span class="text-sm font-bold text-primary">03 / 05 Left</span>
+</div>
+</div>
+<div class="absolute top-8 right-8 z-10 flex flex-col gap-4">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl p-2 rounded-2xl flex flex-col gap-2 editorial-shadow border border-white/20">
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-primary-container hover:text-on-primary-container transition-all text-on-surface-variant active:scale-90">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-primary-container hover:text-on-primary-container transition-all text-on-surface-variant active:scale-90">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+<div class="h-px bg-surface-container-highest mx-2"></div>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-primary-container hover:text-on-primary-container transition-all text-on-surface-variant active:scale-90">
+<span class="material-symbols-outlined">rotate_right</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-primary-container hover:text-on-primary-container transition-all text-on-surface-variant active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex gap-6 items-center">
+<button class="flex items-center gap-3 bg-surface-container-lowest text-on-surface px-8 py-4 rounded-full font-headline font-bold editorial-shadow hover:-translate-y-1 transition-all active:scale-95">
+<span class="material-symbols-outlined">edit</span>
+                Edit Outfit
+            </button>
+<button class="flex items-center gap-3 bg-gradient-to-br from-primary to-primary-container text-on-primary px-10 py-5 rounded-full font-headline font-extrabold text-lg shadow-xl hover:brightness-110 hover:-translate-y-1 transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">share</span>
+                Share Design
+            </button>
+</div>
+<div class="absolute bottom-8 right-8 z-10">
+<div class="bg-surface-container-lowest/60 backdrop-blur-lg rounded-2xl p-4 border border-white/30 editorial-shadow max-w-[280px]">
+<div class="flex items-center justify-between mb-3">
+<span class="text-[10px] font-label font-bold uppercase tracking-tighter text-on-surface-variant opacity-70">Outfit Details</span>
+<span class="text-[10px] font-label font-bold text-primary">LIVE RENDER</span>
+</div>
+<h4 class="font-headline font-bold text-sm mb-1">Midnight Oxford Jacket</h4>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#001a42]"></div>
+<span class="text-xs text-on-surface-variant">Deep Navy Merino</span>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-container-high flex gap-2">
+<div class="w-12 h-12 bg-surface-container rounded-lg overflow-hidden border border-white/50">
+<img class="w-full h-full object-cover" data-alt="close-up texture of dark blue merino wool fabric showing fine weave details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU_MkyWCmvtHMYHLmyoJ_GvKnU4y56UfZBy874xqY7C5gfZKynqw5kFrrJpsFWBg0GEwJVA8ehOv46gV9N5oU5s8JE9rQy-EY9yQwqmboQR2-on7-77tNRtKUWJMBwO_m5ui9MNZGpn3x2_Kr6cChrqF5GBTPQT3nAw93uYeYFm-xGXdwQuqzK1rXMZS6Pq1gEzKpF5FN2HMpEauSmZM38SEhaYSi7qLQX_Z2fPSFI4YkSBkjOOUMtZA10zZoqTcGC20RqgoHw1DQ4"/>
+</div>
+<div class="w-12 h-12 bg-surface-container rounded-lg overflow-hidden border border-white/50">
+<img class="w-full h-full object-cover" data-alt="macro photo of high-quality silver suit buttons with engraved logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKWCo75bF1QUe9_qUvAVhImxJGkAm_ETo-sIHJ7OGt1REGAEHVzcFxNrldgdqalZj5Zrt3RgMAwEgq4HjJBvRHwFiokeY0kCxHQBsIVZ90XQkIrQysn1gbUPW8r3TjpIj6ypwHRhsRrCflLFYKOMzmui9_cySHt8-dnX1bJQatA0y1aXQQn2HFyCVJ_U0IFtnEKT3SclHx-Pk5hw1Z7eM4T-rw4lQP3XZdCVkurI237uDcQEvaGpsUlH43h3reiJAHK7fBh2d339T9"/>
+</div>
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center border border-white/50">
+<span class="text-[10px] font-bold">+4</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute inset-0 pointer-events-none border-[12px] border-white/10 z-0"></div>
+</main>
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl z-50 flex justify-around items-center py-3 px-4 border-t-0 shadow-[0_-8px_24px_rgba(0,0,0,0.04)]">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="text-[10px] font-medium">Wardrobe</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">straighten</span>
+<span class="text-[10px] font-medium">Size</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-blue-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">accessibility_new</span>
+<span class="text-[10px] font-bold">3D View</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</body></html>

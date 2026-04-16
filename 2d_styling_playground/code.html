@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TailoredCanvas | Interactive Playground</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4d8efe",
+                    "tertiary-fixed": "#e4ceff",
+                    "surface-variant": "#dee3e6",
+                    "on-tertiary": "#fef6ff",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#575f72",
+                    "on-tertiary-container": "#54436b",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed": "#dbe2f9",
+                    "on-primary-container": "#000e29",
+                    "surface-container-highest": "#dee3e6",
+                    "surface-container": "#ebeef0",
+                    "error": "#a83836",
+                    "on-tertiary-fixed-variant": "#5e4d75",
+                    "surface-container-low": "#f1f4f5",
+                    "on-secondary": "#f9f8ff",
+                    "error-dim": "#67040d",
+                    "primary-fixed": "#4d8efe",
+                    "surface-dim": "#d5dbdd",
+                    "surface-tint": "#005bc2",
+                    "inverse-primary": "#4d8efe",
+                    "on-secondary-fixed": "#383f51",
+                    "secondary-dim": "#4b5366",
+                    "outline": "#767c7e",
+                    "surface-container-high": "#e5e9eb",
+                    "tertiary-container": "#e4ceff",
+                    "on-primary": "#f9f8ff",
+                    "secondary-container": "#dbe2f9",
+                    "outline-variant": "#adb3b5",
+                    "on-surface-variant": "#5a6062",
+                    "on-background": "#2d3335",
+                    "tertiary": "#695781",
+                    "on-error-container": "#6e0a12",
+                    "on-secondary-fixed-variant": "#545b6e",
+                    "background": "#f8f9fa",
+                    "primary-fixed-dim": "#3d81f0",
+                    "tertiary-fixed-dim": "#d6c0f0",
+                    "on-error": "#fff7f6",
+                    "on-primary-fixed": "#000000",
+                    "inverse-on-surface": "#9b9d9e",
+                    "error-container": "#fa746f",
+                    "primary": "#005bc2",
+                    "on-surface": "#2d3335",
+                    "on-secondary-container": "#4a5264",
+                    "inverse-surface": "#0c0f10",
+                    "primary-dim": "#0050ac",
+                    "tertiary-dim": "#5c4b74",
+                    "on-primary-fixed-variant": "#001a42",
+                    "on-tertiary-fixed": "#403057",
+                    "secondary-fixed-dim": "#cdd4ea",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .canvas-bg {
+            background-image: radial-gradient(#dee3e6 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Shell -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 transition-all duration-300 ease-out font-['Plus_Jakarta_Sans'] tracking-tight">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">TailoredCanvas</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Catalog</a>
+<a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 pb-1" href="#">Playground</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Studio</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">accessibility_new</span>
+                    Create 3D Avatar
+                </button>
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-blue-700 text-[18px]">account_balance_wallet</span>
+<span class="text-sm font-bold text-on-surface-variant">$250.00</span>
+<button class="ml-1 text-xs font-bold uppercase tracking-widest text-blue-700 hover:underline">Top Up</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg text-on-surface-variant transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg text-on-surface-variant transition-all active:scale-95">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white ring-1 ring-surface-container-highest">
+<img alt="User profile settings" class="w-full h-full object-cover" data-alt="Close-up portrait of a stylish woman with soft studio lighting and a neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC65G23ZngiYKJ3-sqeiABV1H3PoUDpQrNX4M8eltUhDpd6_4avQ2gWcFVYBBYtdIbnEjxwHPvSxMKr1Xgk9Np3CVW82arw1mq8V21WkoqMGAL0CCqGt5xolYbXQ2KqWU642PH2JTowjfDHtUnkJIEuqG3ClBnHEhFqhCbWDDWxn5vKE4SV1m_KBZ81NFvdnlH_LBuMu3RoxkAA-C3Qg3zX0GRxspsP_GRLDGijUoozD8v89BNp9uJYulZUB6A4hZaGhGPQKCYY9Txr"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex h-[calc(100vh-76px)] overflow-hidden">
+<!-- SideNavBar (Left Catalog) -->
+<aside class="w-80 bg-slate-50 dark:bg-slate-950 flex flex-col h-full z-40 transition-all duration-200 ease-in-out border-r border-transparent">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">checkroom</span>
+</div>
+<div>
+<h2 class="font-bold text-on-surface tracking-tight">Wardrobe</h2>
+<p class="text-xs text-on-surface-variant">42 Items Available</p>
+</div>
+</div>
+<!-- Category Pills -->
+<div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+<button class="px-4 py-1.5 bg-primary text-white rounded-full text-xs font-medium shrink-0">Tops</button>
+<button class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-medium shrink-0 hover:bg-surface-container-highest transition-colors">Bottoms</button>
+<button class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-medium shrink-0 hover:bg-surface-container-highest transition-colors">Outerwear</button>
+</div>
+<div class="grid grid-cols-2 gap-3 overflow-y-auto max-h-[calc(100vh-280px)] pr-2 custom-scrollbar">
+<!-- Catalog Item -->
+<div class="group cursor-grab active:cursor-grabbing">
+<div class="aspect-[3/4] bg-surface-container-lowest rounded-xl overflow-hidden mb-2 relative transition-all duration-300 group-hover:translate-y-[-4px] group-hover:shadow-lg group-hover:shadow-primary/5">
+<img class="w-full h-full object-cover" data-alt="High quality white cotton t-shirt isolated on a minimalist light grey architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUUxHvSBdOI9hHe6W0g3lvUlfoA_rsqsden6m5OdKhmWS7-rLd6l-BXQBBSbjQDQmA3hO4680juR0fASg1gROynshfJa25PhuMfxdGqxU5pTMz5jWDsT2ItK0zCfygfNSlIYecelCG6WgCp5wUU3k8-U1PmpnqIDiD-TT2x_eBEPbxH6TX2ZcZaNOP-p4A-f2R1BtgZsvohE4pVV2vI-HoEdyjVTmFLC_agnMQ8-FkK7_xX0y45YJUVMnLrRwMl-AukyvpWkTAQlTh"/>
+<div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<p class="text-xs font-semibold px-1">Studio Tee</p>
+<p class="text-[10px] text-on-surface-variant px-1">$45.00</p>
+</div>
+<!-- Catalog Item -->
+<div class="group cursor-grab active:cursor-grabbing">
+<div class="aspect-[3/4] bg-surface-container-lowest rounded-xl overflow-hidden mb-2 relative transition-all duration-300 group-hover:translate-y-[-4px] group-hover:shadow-lg group-hover:shadow-primary/5">
+<img class="w-full h-full object-cover" data-alt="Navy blue designer blazer with gold buttons on a sleek minimalist clothes rack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJulbHEQ4oWwE7zmk9BTsHKkxxiuzB_7IVzqKcFP8faLk3oS_3JFm8rQrLcvNTTygFEwxKfhmIDalj4Q9ZvfaEWVtELC3rOYmYDpZG2IZQiAbebpa4zoNcpLizND4Yb5meqNQ7szbf1jNYh4a7jzpEgtGGGuM1kW8ddWKYaTyDfbfxHX6OlQpQ-nVLG4AkxIuVzuiGuQ3CtopUVuMG4Sc5-GM8aZMZp4ZcTNns9HOlpREvNWMhs-JcGKcqjDoXnK_c8SHHix8QvyJO"/>
+<div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<p class="text-xs font-semibold px-1">Atelier Blazer</p>
+<p class="text-[10px] text-on-surface-variant px-1">$180.00</p>
+</div>
+<!-- Catalog Item -->
+<div class="group cursor-grab active:cursor-grabbing">
+<div class="aspect-[3/4] bg-surface-container-lowest rounded-xl overflow-hidden mb-2 relative transition-all duration-300 group-hover:translate-y-[-4px] group-hover:shadow-lg group-hover:shadow-primary/5">
+<img class="w-full h-full object-cover" data-alt="Black luxury silk blouse draped over a marble surface with soft atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtQZF9SFdwFRFboPM3Dlaq82IQXO07GuMS0tgwJG6doqZOIrgeNE-ACGoXjWJRh_WIn38K3nkmpLt7cchkxm-SddAVxktG7I-vhrzhjiCpdKf2J8uJu3HQGcxHkuOTrltkY7BLmMNZpz0ysFNh1OPJ11tOl66E6i3NDAjsFfpYB8qURKWCwn-MvY6LvJA8VWeII6O9V_twUR5sFfSY9x8V113uqSmD4wXL_daNQYX5IHa2GLzcdkFzMrnoMFI1LPxlHCndY2vCC9oN"/>
+<div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<p class="text-xs font-semibold px-1">Noir Silk Shirt</p>
+<p class="text-[10px] text-on-surface-variant px-1">$120.00</p>
+</div>
+<!-- Catalog Item -->
+<div class="group cursor-grab active:cursor-grabbing">
+<div class="aspect-[3/4] bg-surface-container-lowest rounded-xl overflow-hidden mb-2 relative transition-all duration-300 group-hover:translate-y-[-4px] group-hover:shadow-lg group-hover:shadow-primary/5">
+<img class="w-full h-full object-cover" data-alt="Premium knit sweater in oatmeal beige color with textured weave pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6CjUlArhJbOxWabl0CSAPFVAmNFNDLS7aIQWyRyJtFeNdlIb6tpo4uI9OJgGcLvfpZLsZPG_Z2VCzmIBKFufaJRpVmgRy6fa4N3QuNuvyPazHMlF__SkjXLtPeiyZrsrK9uDcfxYTWeB2Gaxn19Dh_suQoia4P5OjtfvNYs8T99pkOvjsbG_hYR-FIrYuhIAkuv8RJ8VYCk3pwgiNtFsf4jJKvG68raLW-Gj7sBAGu0Zpt6xsV204LwlU3DIoIM4YSrLvYr9JZeOf"/>
+<div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<p class="text-xs font-semibold px-1">Knit Pullover</p>
+<p class="text-[10px] text-on-surface-variant px-1">$95.00</p>
+</div>
+</div>
+</div>
+<div class="mt-auto p-6 bg-surface-container-low/50">
+<button class="w-full py-3 bg-white dark:bg-slate-900 text-blue-700 rounded-xl shadow-sm font-semibold flex items-center justify-center gap-2 hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined">auto_awesome</span>
+                    New Design
+                </button>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<section class="flex-1 relative canvas-bg overflow-hidden flex items-center justify-center">
+<!-- Canvas Toolbar -->
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md rounded-full px-6 py-3 flex items-center gap-6 shadow-sm ring-1 ring-black/5">
+<div class="flex items-center gap-4 border-r border-surface-variant pr-6">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary"><span class="material-symbols-outlined">undo</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary"><span class="material-symbols-outlined">redo</span></button>
+</div>
+<div class="flex items-center gap-4 border-r border-surface-variant pr-6">
+<button class="p-2 bg-primary-container/20 rounded-lg text-primary"><span class="material-symbols-outlined">pan_tool</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">layers</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant"><span class="material-symbols-outlined">zoom_in</span></button>
+</div>
+<button class="flex items-center gap-2 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">grid_on</span>
+                    Layout
+                </button>
+</div>
+<!-- Drag & Drop Area -->
+<div class="w-[500px] h-[700px] bg-white rounded-[40px] shadow-2xl shadow-blue-900/5 relative flex flex-col items-center justify-center group border border-surface-container">
+<div class="absolute inset-0 opacity-10 pointer-events-none overflow-hidden rounded-[40px]">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+</div>
+<!-- Placeholder/Avatar Ghost -->
+<div class="flex flex-col items-center opacity-40 group-hover:opacity-60 transition-opacity">
+<span class="material-symbols-outlined text-[120px] font-thin text-slate-300">man</span>
+<p class="text-sm font-medium text-slate-400 mt-4">Drag items here to style</p>
+</div>
+<!-- Floating Canvas Element Example (Styled Item) -->
+<div class="absolute top-20 left-10 w-48 aspect-[3/4] bg-white rounded-2xl shadow-xl p-2 rotate-[-4deg] border border-surface-container cursor-move hover:rotate-0 hover:scale-105 transition-all duration-300 z-10">
+<img class="w-full h-full object-cover rounded-xl" data-alt="Close-up of a white cotton tee detail on a light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRPXi2Dq8v6vyt1cg9igEAOKphtU7ilSyU9NrGCo2hFhVX7ycEWmj-N5Syp0iSZSYqDGcgVW6aCaJrwHrvonWteBBPHzO9k8F1FPJ5VphbaOqSnlRxvcrqPsZkrAcRlF05pyNIMOMnwItWcON8igZ4zL4zsRL_KhgGxpgAHLzjYEGCaDRYDNIwNNYABRVGLVjp80bEG8l7ZEtFtuLkEUbjN_lb-KR_e9JaR0AQlbZUhg6IF3He1VNUqEERM8_GE5D6dov8uqmJwuaS"/>
+<div class="absolute -top-2 -right-2 bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold">1</div>
+</div>
+<div class="absolute bottom-16 right-8 w-44 aspect-[4/5] bg-white rounded-2xl shadow-xl p-2 rotate-[6deg] border border-surface-container cursor-move hover:rotate-0 hover:scale-105 transition-all duration-300 z-10">
+<img class="w-full h-full object-cover rounded-xl" data-alt="High waist tailored dark trousers hanging on a minimalist white wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpzB81NnVYc4s2jqDY_wyf4w-DCwnFRy35snZP_xnnFuNknWU5I0HjMAuOYxwKUZccbTcRZBhK94sSqYcPCo8CCYYx4ku1EKh0PQ_3eUMHp-9qpT3bhp3PdAROorlYP6KcgrYmt2qFTpW8SpjalJfMuCUntE1Rke9SmuRVihrdJVfTS4JblqMfMYnc3NJwKaDiyszkyc9UgljqcFiPKlUP4sZeinEfPX6690SUWs7e0AYbltWWUiBGIZLgcvYyaWdaeh8IoJRJKt-2"/>
+<div class="absolute -top-2 -right-2 bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold">2</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="absolute bottom-10 right-10 bg-primary text-on-primary w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/30 transition-all duration-300 hover:scale-110 active:scale-95 group">
+<span class="material-symbols-outlined text-[28px] transition-transform group-hover:rotate-12">auto_fix</span>
+</button>
+</section>
+<!-- Right Detail Panel -->
+<aside class="w-96 bg-white border-l border-surface-container-low p-8 flex flex-col gap-8 overflow-y-auto">
+<div>
+<h3 class="text-xl font-bold tracking-tight mb-1">Outfit Composition</h3>
+<p class="text-sm text-on-surface-variant">Review your bespoke selection</p>
+</div>
+<!-- Items List -->
+<div class="space-y-4">
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 items-center">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="White t-shirt texture detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb0edpkmRuPg7vNtHv605z3Dk9EO7tzjQ6X8Lixx4JSTaZWDiapJA8ZevwIMPxdYrPibcGpAhBdaXrWtVRENpxB80Cl3UYZGwP9VJ5wSRuHhx6u6nhoXySNXOZSC-0IL-NBpQc4QrBnWPn9M9lXvhiLejqDRNcvYf09z7aE8hKsadjaQbq1lril72LSM6o_qXRhvlIx6gZTPFJnW_FrchPW9QM6k9EQ_jjdhu7DhaUDcOZVPGI4sD58RCpsrwzMx6Wy9HCDjZgshqu"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Studio Tee</p>
+<p class="text-xs text-on-surface-variant">White • Size M</p>
+</div>
+<p class="text-sm font-bold">$45.00</p>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 items-center">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Dark trousers texture detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBku6019kY5KF1LVWG6Ib5E_JbhaQYWS3JYPrpcRk16qA1d1NQeICQiV32mPE05r6J6OxrNzk9Ti6GZI29nuFnFmt14ShTJVP9W0aMNNXj6GNNXBja2d0mbCBewHqi9HfG-Ny-zJrRaQz6_4fk3SqrqFz4smOAQ0Ad0MAmwEXIFR71U8N8c6fqaGX_tem8j8uQKvKCiFkgEyy5jn43AWK5dsd2OCo5noQVCjbgzb5ylXFQoadHGdCaFmccoUrYheIm1LwBoz5m7v1vL"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Tailored Slacks</p>
+<p class="text-xs text-on-surface-variant">Black • Size 32</p>
+</div>
+<p class="text-sm font-bold">$110.00</p>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<div class="mt-auto space-y-6">
+<!-- Total Section -->
+<div class="pt-6 border-t border-surface-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-on-surface-variant">Subtotal</span>
+<span class="text-sm font-semibold">$155.00</span>
+</div>
+<div class="flex justify-between items-center mb-6">
+<span class="text-lg font-bold">Total Estimate</span>
+<span class="text-lg font-bold text-primary">$155.00</span>
+</div>
+<div class="bg-blue-50 p-4 rounded-2xl flex items-start gap-3 mb-6">
+<span class="material-symbols-outlined text-blue-600 mt-0.5">info</span>
+<div>
+<p class="text-xs font-semibold text-blue-900">Credit Balance: $250.00</p>
+<p class="text-[10px] text-blue-700 mt-0.5">You have enough credits to complete this design.</p>
+</div>
+</div>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform active:scale-95">
+                        Purchase Design
+                    </button>
+<button class="w-full py-3 text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors">
+                        Save to Favorites
+                    </button>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - TailoredCanvas</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#4d8efe",
+                      "tertiary-fixed": "#e4ceff",
+                      "surface-variant": "#dee3e6",
+                      "on-tertiary": "#fef6ff",
+                      "surface-bright": "#f8f9fa",
+                      "secondary": "#575f72",
+                      "on-tertiary-container": "#54436b",
+                      "surface": "#f8f9fa",
+                      "secondary-fixed": "#dbe2f9",
+                      "on-primary-container": "#000e29",
+                      "surface-container-highest": "#dee3e6",
+                      "surface-container": "#ebeef0",
+                      "error": "#a83836",
+                      "on-tertiary-fixed-variant": "#5e4d75",
+                      "surface-container-low": "#f1f4f5",
+                      "on-secondary": "#f9f8ff",
+                      "error-dim": "#67040d",
+                      "primary-fixed": "#4d8efe",
+                      "surface-dim": "#d5dbdd",
+                      "surface-tint": "#005bc2",
+                      "inverse-primary": "#4d8efe",
+                      "on-secondary-fixed": "#383f51",
+                      "secondary-dim": "#4b5366",
+                      "outline": "#767c7e",
+                      "surface-container-high": "#e5e9eb",
+                      "tertiary-container": "#e4ceff",
+                      "on-primary": "#f9f8ff",
+                      "secondary-container": "#dbe2f9",
+                      "outline-variant": "#adb3b5",
+                      "on-surface-variant": "#5a6062",
+                      "on-background": "#2d3335",
+                      "tertiary": "#695781",
+                      "on-error-container": "#6e0a12",
+                      "on-secondary-fixed-variant": "#545b6e",
+                      "background": "#f8f9fa",
+                      "primary-fixed-dim": "#3d81f0",
+                      "tertiary-fixed-dim": "#d6c0f0",
+                      "on-error": "#fff7f6",
+                      "on-primary-fixed": "#000000",
+                      "inverse-on-surface": "#9b9d9e",
+                      "error-container": "#fa746f",
+                      "primary": "#005bc2",
+                      "on-surface": "#2d3335",
+                      "on-secondary-container": "#4a5264",
+                      "inverse-surface": "#0c0f10",
+                      "primary-dim": "#0050ac",
+                      "tertiary-dim": "#5c4b74",
+                      "on-primary-fixed-variant": "#001a42",
+                      "on-tertiary-fixed": "#403057",
+                      "secondary-fixed-dim": "#cdd4ea",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 24px 40px -12px rgba(45, 51, 53, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden">
+<!-- Login/Registration Shell -->
+<main class="flex min-h-screen">
+<!-- Branding Section (Desktop Hero) -->
+<section class="hidden lg:flex lg:w-1/2 relative bg-surface-container-low overflow-hidden">
+<div class="absolute inset-0 z-10 bg-gradient-to-br from-primary/10 via-transparent to-transparent"></div>
+<div class="relative z-20 flex flex-col justify-between p-16 h-full">
+<div class="flex items-center gap-2">
+<span class="text-primary text-3xl font-bold tracking-tighter font-headline">TailoredCanvas</span>
+</div>
+<div class="max-w-md">
+<h1 class="text-display-lg font-headline font-extrabold leading-tight tracking-tight text-on-surface mb-6">
+                        The art of the <br/> <span class="text-primary">perfect fit.</span>
+</h1>
+<p class="text-body-md text-on-surface-variant leading-relaxed mb-8">
+                        Experience a new era of digital fashion. Your custom measurements, our artisanal precision, crafted into a seamless digital wardrobe.
+                    </p>
+</div>
+<div class="flex items-center gap-4 text-label-sm font-medium tracking-widest text-on-surface-variant uppercase">
+<span>Paris</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span>Milan</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span>New York</span>
+</div>
+</div>
+<!-- Hero Image Container (Asymmetric Placement) -->
+<div class="absolute right-[-10%] top-[15%] w-[80%] h-[70%] rounded-l-[3rem] overflow-hidden editorial-shadow transform rotate-3">
+<img class="w-full h-full object-cover grayscale-[0.2] hover:scale-105 transition-transform duration-700" data-alt="High-end fashion studio with a professional tailor measuring a beige wool coat on a minimalist mannequin, soft architectural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVfclWochtZtSoTGqQp-al34rNDmU_luO-eYn6EhJoR4Y-jx7P3LsByRuGeXXwQRFU4b7Ac4Xm7kVMa3cLoevC4eOyXLY1bMxiOFkbd05rNy2rZ_Wfwbib5X8RP5Id4kNR4uGSC25bzxOxyBebKjH0YdjD-T8UTmNwKoxHqX8x01rKCzI1cH-crSfsZLHCJL8mTTk2nS2iUp7r_aWLTX4tY-rhoCFM2CJofaAsomcS7fuZBFrq-MjY36aoAXLZJoHshWlbsmNCBOZU"/>
+</div>
+</section>
+<!-- Form Section -->
+<section class="w-full lg:w-1/2 flex items-center justify-center bg-surface-container-lowest p-8 md:p-16">
+<div class="w-full max-w-[420px] flex flex-col">
+<!-- Mobile Logo -->
+<div class="lg:hidden flex items-center gap-2 mb-12">
+<span class="text-primary text-2xl font-bold tracking-tighter font-headline">TailoredCanvas</span>
+</div>
+<header class="mb-10">
+<h2 class="text-headline-md font-headline font-bold text-on-surface mb-2">Welcome Back</h2>
+<p class="text-body-md text-on-surface-variant">Log in to your Atelier Studio account.</p>
+</header>
+<!-- Social Login Cluster -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low text-on-surface-variant text-sm font-medium hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBYZiwqM2lb278u5S18agCx6P2CDTenzvUXjWhCLjkngaaPlF4XZVzLTtqLGrYh7_K44Szo6fEjysQJsruw11-sse0LULsWAdnxz3iP1f8fBnkaYy7SwnjrGZomb5bc_1BJiX2MNYEN9bunfUYNxN04k6RfJF0XKl7KP9DPCoSF7sNbooCTmZ2d8u07VnoNDofxxmzOouO7tPIOe-Rye76akqETLcfI5T-guwiuFsmtbY626DEADejMUhRKTYWfIMJvz07FUWy1xN8"/>
+                        Google
+                    </button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low text-on-surface-variant text-sm font-medium hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg">ios</span>
+                        Apple
+                    </button>
+</div>
+<div class="relative flex items-center mb-8">
+<div class="flex-grow border-t border-surface-container-highest"></div>
+<span class="flex-shrink mx-4 text-label-sm font-medium text-outline-variant uppercase tracking-widest">Or email</span>
+<div class="flex-grow border-t border-surface-container-highest"></div>
+</div>
+<!-- Form Fields -->
+<form action="#" class="space-y-6" onsubmit="return false;">
+<div class="space-y-1.5">
+<label class="text-label-sm font-semibold text-on-surface ml-1" for="email">EMAIL ADDRESS</label>
+<div class="relative group">
+<input class="w-full px-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant" id="email" placeholder="name@studio.com" type="email"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center ml-1">
+<label class="text-label-sm font-semibold text-on-surface" for="password">PASSWORD</label>
+<a class="text-label-sm font-semibold text-primary hover:text-primary-dim transition-colors" href="#">FORGOT?</a>
+</div>
+<div class="relative group">
+<input class="w-full px-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3 ml-1 mb-8">
+<input class="w-5 h-5 rounded border-surface-container-highest text-primary focus:ring-primary/20 transition-all cursor-pointer" id="remember" type="checkbox"/>
+<label class="text-body-md text-on-surface-variant cursor-pointer select-none" for="remember">Stay signed in for 30 days</label>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-full font-headline font-bold text-lg editorial-shadow hover:scale-[1.01] active:scale-[0.98] transition-all" type="submit">
+                        Sign In
+                    </button>
+</form>
+<footer class="mt-12 text-center">
+<p class="text-body-md text-on-surface-variant">
+                        New to the Studio? 
+                        <a class="text-primary font-bold hover:underline underline-offset-4 decoration-2" href="#">Create an account</a>
+</p>
+</footer>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Only for specific help actions if needed) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-surface-container-lowest text-primary rounded-full editorial-shadow flex items-center justify-center hover:bg-surface-container transition-colors active:scale-95 z-50">
+<span class="material-symbols-outlined">help</span>
+</button>
+</body></html>
